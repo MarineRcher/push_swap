@@ -6,7 +6,7 @@
 /*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:05 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/08 15:44:53 by marjcher         ###   ########lyon.fr   */
+/*   Updated: 2026/12/09 17:23:36 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	compute_disorder(t_stack stk)
 	{
 		total_pair += 1;
 		if (stk->nb > stk->next->nb)
-		      mistake += 1;	
+			mistake += 1;
 	}
 	return (mistake / total_pair);
 }
