@@ -1,6 +1,6 @@
 NAME = push_swap
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -g3
 CINCLUDE = -MMD -MP
 FILES = main.c parse_args.c
 OBJS = $(FILES:.c=.o)
