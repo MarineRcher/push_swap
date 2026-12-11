@@ -6,7 +6,7 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:41 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/11 17:23:05 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/11 17:37:06 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	ft_free_stack(t_stack **stack)
 	t_stack	*last;
 	t_stack	*temp;
 
-	if (stack == NULL)
+	if (!stack)
 		return ;
 	if (*stack != NULL)
 	{
@@ -84,8 +84,10 @@ void	ft_free_args(t_args *args)
 {
 	if (!args)
 		return ;
-	ft_free_stack(args->a);
-	ft_free_stack(args->b);
+	if (args->a)
+		ft_free_stack(args->a);
+	if (args->b)
+		ft_free_stack(args->b);
 	free(args);
 }
 
