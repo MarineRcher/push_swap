@@ -6,12 +6,14 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:51 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/11 09:14:58 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/14 14:11:23 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PUSH_SWAP_H
 # define FT_PUSH_SWAP_H
+
+# include <stddef.h>
 
 typedef enum e_options
 {
@@ -38,5 +40,11 @@ typedef struct s_args
 
 t_args	*ft_parse_args(int argc, char *argv[]);
 void	ft_free_args(t_args *args);
+void	ft_push_a(t_stack **a, t_stack **b);
+void	ft_lst_add_front(t_stack **stack, t_stack *new);
+t_stack	*ft_return_last_node(t_stack **stack);
+size_t	ft_stack_size(t_stack **stack);
+t_stack	*ft_new_node(int nb);
+void	ft_add_back(t_stack **head, t_stack *new_node);
 
 #endif

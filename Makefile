@@ -2,7 +2,11 @@ NAME = push_swap
 CC = cc
 CFLAGS = -g3
 CINCLUDE = -MMD -MP
-FILES = main.c parse_args.c
+FILES = main.c \
+		parse_args.c \
+		operator_push.c \
+		operator_reverse_rotate.c \
+		utils.c
 OBJS = $(FILES:.c=.o)
 DEPS = $(FILES:.c=.d)
 

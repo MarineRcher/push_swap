@@ -6,7 +6,7 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:41 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/11 17:37:06 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/14 14:10:57 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void	ft_free_args(t_args *args)
 	free(args);
 }
 
-static t_stack	*ft_new_node(int nb)
+t_stack	*ft_new_node(int nb)
 {
 	t_stack	*node;
 
@@ -104,7 +104,7 @@ static t_stack	*ft_new_node(int nb)
 	return (node);
 }
 
-static void	ft_add_back(t_stack **head, t_stack *new_node)
+void	ft_add_back(t_stack **head, t_stack *new_node)
 {
 	t_stack	*last;
 

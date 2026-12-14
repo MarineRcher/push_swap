@@ -12,6 +12,8 @@ algo adaptatif (Options associe dans main)
 
 option bench
 
+bonus checker
+
 verif maniere d'inclure la libft
 
 ```
