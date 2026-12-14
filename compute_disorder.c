@@ -6,26 +6,36 @@
 /*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:05 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/11 11:20:34 by marjcher         ###   ########lyon.fr   */
+/*   Updated: 2026/12/14 09:39:28 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	compute_disorder(t_stack *stk)
+float	compute_disorder(t_stack *stk)
 {
-	int	mistake;
-	int	total_pair;
-	t_stack	*start;
+	float	mistake;
+	float	total_pair;
+	t_stack	*i;
+	t_stack	*j;
 
 	mistake = 0;
 	total_pair = 0;
-	start = stk;
 
-	while (stk)
+	if (!stk || stk->next == stk)
+		return (0);
+	i = stk;
+	while (i-next != stk) 
 	{
-		total_pair += 1;
-		if (stk->nb > stk->next->nb)
-			mistake += 1;
-		stk = stk->next;
+		j = i->next
+		while (j->next != stk)
+		{
+			total_pair += 1;
+			if (i->nb > j->nb)
+			{
+				mistake += 1;
+				j = j->next;
+			}
+		}
+		i = i->next;
 	}
 	return (mistake / total_pair);
 }
