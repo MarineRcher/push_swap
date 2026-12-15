@@ -6,13 +6,13 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 08:58:38 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/14 14:40:02 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/15 09:47:10 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_push_a(t_stack **a, t_stack **b)
+void	pa(t_stack **a, t_stack **b)
 {
 	t_stack	*last_b;
 
@@ -23,7 +23,7 @@ void	ft_push_a(t_stack **a, t_stack **b)
 	last_b->next = (*b)->next;
 	(*b)->next->previous = last_b;
 }
-void	ft_push_b(t_stack **a, t_stack **b)
+void	pb(t_stack **a, t_stack **b)
 {
 	t_stack	*last_a;
 

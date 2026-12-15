@@ -6,7 +6,7 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:51 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/14 14:11:23 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/15 09:16:37 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ typedef enum e_options
 typedef struct s_stack
 {
 	int				nb;
+	int				index;
 	struct s_stack	*previous;
 	struct s_stack	*next;
 }	t_stack;
