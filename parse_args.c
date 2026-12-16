@@ -6,7 +6,7 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:41 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/14 14:10:57 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/16 16:22:00 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,38 +59,6 @@ static int	ft_parse_options(int argc, char *argv[], t_args **args)
 	return (i);
 }
 
-static void	ft_free_stack(t_stack **stack)
-{
-	t_stack	*last;
-	t_stack	*temp;
-
-	if (!stack)
-		return ;
-	if (*stack != NULL)
-	{
-		last = *stack;
-		while (last->next != *stack)
-		{
-			temp = last->next;
-			free(last);
-			last = temp;
-		}
-		free(last);
-	}
-	free(stack);
-}
-
-void	ft_free_args(t_args *args)
-{
-	if (!args)
-		return ;
-	if (args->a)
-		ft_free_stack(args->a);
-	if (args->b)
-		ft_free_stack(args->b);
-	free(args);
-}
-
 t_stack	*ft_new_node(int nb)
 {
 	t_stack	*node;
@@ -104,73 +72,6 @@ t_stack	*ft_new_node(int nb)
 	return (node);
 }
 
-void	ft_add_back(t_stack **head, t_stack *new_node)
-{
-	t_stack	*last;
-
-	if (!head)
-		return ;
-	if (*head == NULL)
-	{
-		new_node->next = new_node;
-		new_node->previous = new_node;
-		*head = new_node;
-		return ;
-	}
-	last = (*head)->previous;
-	last->next = new_node;
-	new_node->previous = last;
-	new_node->next = *head;
-	(*head)->previous = new_node;
-}
-
-static int	ft_check_value_is_int(char *str)
-{
-	size_t	i;
-	long	nb;
-	int		sign;
-
-	i = 0;
-	sign = 1;
-	nb = 0;
-	if (str[i] == '-')
-	{
-		sign = -1;
-		i++;
-	}
-	while (str[i])
-	{
-		if (!ft_isdigit(str[i]))
-			return (0);
-		nb = nb * 10 + str[i] - '0';
-		i++;
-	}
-	if ((nb * sign) < -2147483648 || (nb * sign) > 2147483647)
-		return (0);
-	return (1);
-}
-
-static int	ft_is_dupplication_nb_stack(t_stack **stack)
-{
-	t_stack *last;
-    t_stack *other;
-
-    if (stack == NULL || *stack == NULL)
-        return (0);
-    last = *stack;
-    while (last->next != *stack)
-    {
-        other = last->next;
-        while (other != *stack)
-        {
-            if (last->nb == other->nb)
-                return (0);
-            other = other->next;
-        }
-        last = last->next;
-    }
-    return (1);
-}
 
 static t_stack	**ft_parse_stack(int start_stack, int argc, char *argv[])
 {
