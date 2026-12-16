@@ -6,20 +6,23 @@
 /*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 09:41:51 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/16 11:09:48 by marjcher         ###   ########lyon.fr   */
+/*   Updated: 2026/12/16 11:18:17 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-check_position()
+int	check_position(int count, int size, int max_nb)
 {
-
+	if (count >= size / 2)
+		ft_reverse_rotate();
+	else
+		ft_rotate();
 }
 void    simple_algorithm(t_stack *stack, int size)
 {
     t_stack *i;
     int	max_nb;
     int	max_pos;
-    size_t  count;
+    int  count;
 
     i = stack->next;
     max_nb = stack->nb;
@@ -35,14 +38,5 @@ void    simple_algorithm(t_stack *stack, int size)
 	}
 	count ++;
     }
-    if (count >= size / 2)
-    {
-	    while (i != stack)
-		    ft_reverse_rotate(i, j);
-    }
-    else
-    {
-	    while (i != stack)
-		    ft_rotate(i, j);
-    }
+    check_position()
 }
