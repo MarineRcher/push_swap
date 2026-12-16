@@ -6,18 +6,18 @@
 /*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 09:41:51 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/16 11:18:17 by marjcher         ###   ########lyon.fr   */
+/*   Updated: 2026/12/16 15:54:55 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	check_position(int count, int size, int max_nb)
+int	check_position(int count, int max_pos)
 {
-	if (count >= size / 2)
-		ft_reverse_rotate();
+	if (max_pos >= count / 2)
+		return (1);
 	else
-		ft_rotate();
+		return (0);
 }
-void    simple_algorithm(t_stack *stack, int size)
+void    simple_algorithm(t_stack *stack)
 {
     t_stack *i;
     int	max_nb;
@@ -30,13 +30,29 @@ void    simple_algorithm(t_stack *stack, int size)
     count = 1;
     while (i != stack)
     {
-        if (i->nb > max_nb)
-        {
-		max_nb = i->nb;
-		max_pos = count;
-		i = i->next;
-	}
-	count ++;
+	    if (i->nb > max_nb)
+	    {
+		    max_nb = i->nb;
+		    max_pos = count;
+	    }
+	    count ++;
+	    i = i->next;
     }
-    check_position()
+    while (max_pos != 0)
+    {
+	    if (check_position(count, max_pos))
+	    {
+		    ft_rra(&stack);
+		    max_pos++;
+		    if (max_pos == count)
+			    max_pos = 0;
+	    }
+	    else
+	    {
+		    ft_ra(&stack);
+		    max_pos--;
+	    }
+    }
+    ft_pushb();
+    count --;
 }
