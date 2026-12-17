@@ -1,39 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   swap.c                                             :+:      :+:    :+:   */
+/*   ft_rotate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 11:00:57 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/09 17:22:25 by marjcher         ###   ########lyon.fr   */
+/*   Created: 2026/12/09 16:24:14 by marjcher          #+#    #+#             */
+/*   Updated: 2026/12/16 11:32:07 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	swap_stack(t_stack *stack)
+void	rotate_stack(t_stack **stack)
 {
-	if (!stack)
-		return ;
-	if (stack->next == stack)
-		return ;
-	ft_swap(&stack->nb, &stack->next->nb);
+	if (!*stack)
+		return;
+	*stack = (*stack)->next;
 }
 
-void	ft_sa(t_stack *stack)
+void	ft_ra(t_stack **stack_a)
 {
-	swap_stack();
-	write (1, "sa\n", 3);
+	rotate_stack(stack_a);
+	write (1, "ra\n", 3);
 }
 
-void	ft_sb(t_stack *stack)
+void	ft_rb(t_stack **stack_b)
 {
-	swap_stack();
-	write (1, "sb\n", 3);
+	rotate_stack(stack_b);
+	write (1, "rb\n", 3);
 }
 
-void	ft_ss(t_stack *stack)
+void	ft_rr(t_stack **stack_a, t_stack **stack_b)
 {
-	swap_stack();
-	swap_stack();
-	write (1, "ss\n", 3);
+	rotate_stack(stack_a);
+	rotate_stack(stack_b);
+	write (1, "rr\n", 3);
 }
