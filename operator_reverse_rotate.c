@@ -6,17 +6,29 @@
 /*   By: mama <mama@student.42lyon.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:41:05 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/17 21:58:35 by mama             ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 22:12:28 by mama             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_reverse_rotate(t_stack **stack)
+static void	ft_reverse_rotate(t_stack **stack)
 {
+	if (!*stack)
+		return ;
 	*stack = (*stack)->previous;
 }
-void	ft_reverse_rotate_all(t_stack **a, t_stack **b)
+void	rra(t_stack **a)
+{
+	ft_reverse_rotate(a);
+}
+
+void	rrb(t_stack **b)
+{
+	ft_reverse_rotate(b);
+}
+
+void	rrr(t_stack **a, t_stack **b)
 {
 	ft_reverse_rotate(a);
 	ft_reverse_rotate(b);

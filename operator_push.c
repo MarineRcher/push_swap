@@ -6,11 +6,28 @@
 /*   By: mama <mama@student.42lyon.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 08:58:38 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/17 21:58:35 by mama             ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 22:04:55 by mama             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	ft_push(t_stack **stack_1, t_stack **stack_2)
+{
+	t_stack	*node;
+
+	node = *stack_1;
+	if (node->next == node)
+		*stack_1 = NULL;
+	else
+	{
+		node->previous->next = node->next;
+		node->next->previous = node->previous;
+		*stack_1 = node->next;
+	}
+	ft_lst_add_front(stack_2, node);
+}
+
 
 void	pa(t_stack **a, t_stack **b)
 {
@@ -18,10 +35,7 @@ void	pa(t_stack **a, t_stack **b)
 
 	if (!b)
 		return ;
-	ft_lst_add_front(a, *b);
-	last_b = ft_return_last_node(b);
-	last_b->next = (*b)->next;
-	(*b)->next->previous = last_b;
+	ft_push(a, b);
 }
 void	pb(t_stack **a, t_stack **b)
 {
@@ -29,8 +43,5 @@ void	pb(t_stack **a, t_stack **b)
 
 	if (!a)
 		return ;
-	ft_lst_add_front(b, *a);
-	last_a = ft_return_last_node(a);
-	last_a->next = (*a)->next;
-	(*a)->next->previous = last_a;
+	ft_push(b, a);
 }

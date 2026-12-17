@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: mama <mama@student.42lyon.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:19:56 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/16 16:19:31 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 22:02:35 by mama             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,14 +36,8 @@ t_stack	*ft_return_last_node(t_stack **stack)
 
 void	ft_lst_add_front(t_stack **stack, t_stack *new)
 {
-	t_stack	*last_node;
-
-	last_node = ft_return_last_node(stack);
-	new->next = *stack;
-	(*stack)->previous = new;
+	ft_add_back(stack, new);
 	*stack = new;
-	last_node->next = new;
-	new->previous = last_node;
 }
 
 size_t	ft_stack_size(t_stack **stack)
