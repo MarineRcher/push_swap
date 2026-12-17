@@ -6,11 +6,26 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:20:28 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/16 16:22:40 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 17:39:56 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include "libft.h"
+#include <stdlib.h>
+
+void	ft_free_buckets(int **tab, size_t size)
+{
+	size_t	i;
+
+	i = 0;
+	while (i <= size)
+	{
+		free(tab[i]);
+		i++;
+	}
+	free(tab);
+}
 
 static void	ft_free_stack(t_stack **stack)
 {

@@ -6,13 +6,38 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:41 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/16 16:22:00 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 10:05:12 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 #include <stdlib.h>
+
+static int	ft_check_algorithm_option(char *option, t_args **args)
+{
+	if (ft_strncmp(option, "--simple", ft_strlen(option)) == 0)
+	{
+		(*args)->option = simple;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--medium", ft_strlen(option)) == 0)
+	{
+		(*args)->option = medium;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--complex", ft_strlen(option)) == 0)
+	{
+		(*args)->option = complex;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--adaptive", ft_strlen(option)) == 0)
+	{
+		(*args)->option = adaptive;
+		return (1);
+	}
+	return (0);
+}
 
 static int	ft_parse_options(int argc, char *argv[], t_args **args)
 {
@@ -24,26 +49,8 @@ static int	ft_parse_options(int argc, char *argv[], t_args **args)
 	(*args)->as_bench_option = 0;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--simple", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = simple;
+		if (ft_check_algorithm_option(argv[i], args))
 			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--medium", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = medium;
-			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--complex", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = complex;
-			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--adaptive", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = adaptive;
-			count_options++;
-		}
 		else if (ft_strncmp(argv[i], "--bench", ft_strlen(argv[i])) == 0)
 			(*args)->as_bench_option = 1;
 		else
@@ -103,7 +110,7 @@ t_args	*ft_parse_args(int argc, char *argv[])
 	t_args	*args;
 	int		count_options;
 
-	args = malloc(1 * sizeof(t_args));
+	args = malloc(sizeof(t_args));
 	if (args == NULL)
 		return (NULL);
 	count_options = ft_parse_options(argc, argv, &args);
