@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   compute_disorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:05 by marjcher          #+#    #+#             */
 /*   Updated: 2026/12/18 11:44:32 by marjcher         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 float	compute_disorder(t_stack *stk)
 {

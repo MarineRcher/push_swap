@@ -4,6 +4,7 @@ CFLAGS = -g3
 CINCLUDE = -MMD -MP
 FILES = main.c \
 		parse_args.c \
+		error_handler.c \
 		operator_push.c \
 		operator_reverse_rotate.c \
 		utils.c

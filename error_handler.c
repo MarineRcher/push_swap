@@ -6,29 +6,33 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:20:28 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/16 16:22:40 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/18 11:23:29 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include "libft.h"
+#include <stdlib.h>
 
 static void	ft_free_stack(t_stack **stack)
 {
-	t_stack	*last;
+	t_stack	*current;
 	t_stack	*temp;
+	int		size;
 
+	size = ft_stack_size(stack);
 	if (!stack)
 		return ;
 	if (*stack != NULL)
 	{
-		last = *stack;
-		while (last->next != *stack)
+		current = *stack;
+		while (size > 0)
 		{
-			temp = last->next;
-			free(last);
-			last = temp;
+			temp = current->next;
+			free(current);
+			current = temp;
+			size--;
 		}
-		free(last);
 	}
 	free(stack);
 }

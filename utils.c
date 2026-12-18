@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mama <mama@student.42lyon.fr>              +#+  +:+       +#+        */
+/*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:19:56 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/17 22:02:35 by mama             ###   ########lyon.fr   */
+/*   Updated: 2026/12/18 11:26:30 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,12 @@ size_t	ft_stack_size(t_stack **stack)
 	t_stack	*lst;
 	size_t	size;
 
+	if (!stack || !*stack)
+		return (0);
 	lst = *stack;
 	size = 1;
+	if (!lst->next)
+		return (size);
 	while (lst->next != *stack)
 	{
 		lst = lst->next;
@@ -72,4 +76,16 @@ void	ft_add_back(t_stack **head, t_stack *new_node)
 	new_node->previous = last;
 	new_node->next = *head;
 	(*head)->previous = new_node;
+}
+t_stack	*ft_new_node(int nb)
+{
+	t_stack	*node;
+
+	node = malloc(sizeof(t_stack));
+	if (node == NULL)
+		return(NULL);
+	node->nb = nb;
+	node->next = NULL;
+	node->previous = NULL;
+	return (node);
 }
