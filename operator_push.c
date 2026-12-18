@@ -36,6 +36,8 @@ void	pa(t_stack **a, t_stack **b)
 	if (!b)
 		return ;
 	ft_push(a, b);
+	write (1, "pa\n", 3)
+	bench->pa++;
 }
 void	pb(t_stack **a, t_stack **b)
 {
@@ -44,4 +46,6 @@ void	pb(t_stack **a, t_stack **b)
 	if (!a)
 		return ;
 	ft_push(b, a);
+	write (1, "pb\n", 3)
+	bench->pb++;
 }

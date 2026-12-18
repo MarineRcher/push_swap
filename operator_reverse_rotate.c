@@ -21,15 +21,21 @@ static void	ft_reverse_rotate(t_stack **stack)
 void	rra(t_stack **a)
 {
 	ft_reverse_rotate(a);
+	write (1, "rra\n", 4);
+	bench->rra++;
 }
 
 void	rrb(t_stack **b)
 {
 	ft_reverse_rotate(b);
+	write (1, "ra\n", 3);
+	bench->rrb++;
 }
 
 void	rrr(t_stack **a, t_stack **b)
 {
 	ft_reverse_rotate(a);
 	ft_reverse_rotate(b);
+	write (1, "rrr\n", 4);
+	bench->rrr++;
 }
