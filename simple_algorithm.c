@@ -53,7 +53,8 @@ void    simple_algorithm(t_stack **stack_a, t_stack **stack_b)
     int  count;
 
 	while (*stack_a)
-    {	min_pos = 0;
+    {	
+		min_pos = 0;
 		min_nb = (*stack_a)->nb;
 		count = 1;
 		i = (*stack_a)->next;

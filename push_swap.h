@@ -35,9 +35,25 @@ typedef struct s_args
 {
 	t_options 		option;
 	int				as_bench_option;
+	t_bench			bench;
 	struct s_stack	**a;
 	struct s_stack	**b;
 }	t_args;
+
+typedef struct	s_bench
+{
+	int				sa;
+	int				sb;
+	int				ss;
+	int				pa;
+	int				pb;
+	int				ra;
+	int				rb;
+	int				rr;
+	int				rra;
+	int				rrb;
+	int				rrr;
+}	t_bench;
 
 t_args	*ft_parse_args(int argc, char *argv[]);
 void	ft_free_args(t_args *args);
