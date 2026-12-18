@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   compute_disorder.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marjcher <marjcher@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:32:05 by marjcher          #+#    #+#             */
-/*   Updated: 2026/12/15 12:00:11 by marjcher         ###   ########lyon.fr   */
+/*   Updated: 2026/12/18 11:27:47 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 float	compute_disorder(t_stack *stk)
 {
@@ -23,7 +24,7 @@ float	compute_disorder(t_stack *stk)
 	if (!stk || stk->next == stk)
 		return (0);
 	i = stk;
-	while (i-next != stk) 
+	while (i-next != stk)
 	{
 		j = i->next
 		while (j->next != stk)
@@ -42,5 +43,5 @@ float	compute_disorder(t_stack *stk)
 
 int	main(int argc, char **argv)
 {
-	t_stack	stk = 
+	t_stack	stk =
 }

@@ -6,7 +6,7 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:51 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/16 16:22:53 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/18 08:58:54 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ int		ft_is_dupplication_nb_stack(t_stack **stack);
 void	ft_lst_add_front(t_stack **stack, t_stack *new);
 t_stack	*ft_return_last_node(t_stack **stack);
 size_t	ft_stack_size(t_stack **stack);
-t_stack	*ft_new_node(int nb);
 void	ft_add_back(t_stack **head, t_stack *new_node);
 int		ft_check_value_is_int(char *str);
+t_stack	*ft_new_node(int nb);
 
 #endif

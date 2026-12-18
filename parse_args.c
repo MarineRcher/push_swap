@@ -6,13 +6,38 @@
 /*   By: marriche <marriche@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 08:56:41 by marriche          #+#    #+#             */
-/*   Updated: 2026/12/16 16:22:00 by marriche         ###   ########lyon.fr   */
+/*   Updated: 2026/12/18 11:18:33 by marriche         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 #include <stdlib.h>
+
+static int	ft_select_option(char *option, t_args **args)
+{
+	if (ft_strncmp(option, "--simple", ft_strlen("--simple")) == 0)
+	{
+		(*args)->option = simple;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--medium", ft_strlen("--medium")) == 0)
+	{
+		(*args)->option = medium;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--complex", ft_strlen("--complex")) == 0)
+	{
+		(*args)->option = complex;
+		return (1);
+	}
+	else if (ft_strncmp(option, "--adaptive", ft_strlen("--adaptive")) == 0)
+	{
+		(*args)->option = adaptive;
+		return (1);
+	}
+	return (0);
+}
 
 static int	ft_parse_options(int argc, char *argv[], t_args **args)
 {
@@ -24,27 +49,9 @@ static int	ft_parse_options(int argc, char *argv[], t_args **args)
 	(*args)->as_bench_option = 0;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--simple", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = simple;
+		if (ft_select_option(argv[i], args))
 			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--medium", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = medium;
-			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--complex", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = complex;
-			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--adaptive", ft_strlen(argv[i])) == 0)
-		{
-			(*args)->option = adaptive;
-			count_options++;
-		}
-		else if (ft_strncmp(argv[i], "--bench", ft_strlen(argv[i])) == 0)
+		else if (ft_strncmp(argv[i], "--bench", ft_strlen("--bench")) == 0)
 			(*args)->as_bench_option = 1;
 		else
 		{
@@ -59,19 +66,20 @@ static int	ft_parse_options(int argc, char *argv[], t_args **args)
 	return (i);
 }
 
-t_stack	*ft_new_node(int nb)
+static t_stack	**ft_allocate_stack_b(t_stack **a)
 {
-	t_stack	*node;
+	size_t	size;
+	t_stack	**b;
 
-	node = malloc(sizeof(t_stack));
-	if (node == NULL)
-		return(NULL);
-	node->nb = nb;
-	node->next = NULL;
-	node->previous = NULL;
-	return (node);
+	size = ft_stack_size(a);
+	b = malloc(sizeof(t_stack *));
+	if (b == NULL)
+		return (NULL);
+	*b = malloc(size * sizeof(t_stack));
+	if (*b == NULL)
+		return (NULL);
+	return (b);
 }
-
 
 static t_stack	**ft_parse_stack(int start_stack, int argc, char *argv[])
 {
@@ -114,6 +122,12 @@ t_args	*ft_parse_args(int argc, char *argv[])
 	}
 	args->a = ft_parse_stack(count_options, argc, argv);
 	if (args->a == NULL)
+	{
+		ft_free_args(args);
+		return (NULL);
+	}
+	args->b = ft_allocate_stack_b(args->a);
+	if (args->b == NULL)
 	{
 		ft_free_args(args);
 		return (NULL);
